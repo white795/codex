@@ -11,6 +11,7 @@
 //! Only the two base composer modes opt into fresh-thread decoration; queries and help do not.
 //! Shortcut help occupies the space above the composer and keeps its close hint on the final row.
 //! Passive transcript hints retain the shortcuts entry when it fits beside the complete hint.
+//! Shell commands reserve a hint row when no transient or transcript footer owns it.
 
 use std::time::Instant;
 
@@ -347,7 +348,10 @@ impl super::ChatComposer {
             return 0;
         }
         // The inactive pane keeps its bottom hints row blank.
-        if options.unfocused || self.shortcuts_above_composer(options) {
+        if options.unfocused
+            || self.shortcuts_above_composer(options)
+            || (options.footer.is_none() && self.shell_mode_footer_line().is_some())
+        {
             return 1;
         }
         if let Some(hints) = self.passive_hints(options) {
