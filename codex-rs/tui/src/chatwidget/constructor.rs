@@ -163,6 +163,7 @@ impl ChatWidget {
             config.http_client_factory(),
             codex_http_client::ClientRouteClass::Other,
         );
+        let cxline_runtime = CxLineRuntime::load(&local_settings.codex_home);
         let config_panel_tui = local_settings.tui.clone();
         let mut widget = Self {
             model_welcome: (!is_first_run).then(crate::app::ModelWelcome::default),
@@ -190,6 +191,7 @@ impl ChatWidget {
             local_settings,
             config_panel_tui,
             config_panel_reasoning_summary: None,
+            cxline_runtime,
             effective_service_tier,
             skills_all: Vec::new(),
             skills_initial_state: None,

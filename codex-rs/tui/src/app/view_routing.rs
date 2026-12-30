@@ -291,6 +291,14 @@ impl ThreadView {
                 .run_commit_tick_with_scope(crate::streaming::commit_tick::CommitTickScope::Replay),
             AppEvent::StopCommitAnimation => self.commit_animation = None,
             AppEvent::FollowTranscript => self.transcript_view.jump_to_latest(),
+            AppEvent::CxLineGitPreviewUpdated {
+                request_id,
+                cwd,
+                preview,
+            } => {
+                self.chat_widget
+                    .set_cxline_git_preview(request_id, cwd, preview);
+            }
             AppEvent::StatusLineBranchUpdated { cwd, branch } => {
                 self.chat_widget.set_status_line_branch(cwd, branch);
             }

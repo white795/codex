@@ -273,7 +273,7 @@ impl ThreadViews {
         }
     }
 
-    pub(super) fn iter_mut(
+    pub(crate) fn iter_mut(
         &mut self,
     ) -> impl Iterator<Item = (Option<ThreadKey>, &mut ThreadView)> {
         self.views

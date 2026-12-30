@@ -88,6 +88,7 @@ impl StatuslineReadEvent {
 impl ChatWidget {
     pub(crate) fn selected_statusline_provider(&self) -> Option<&StatusLineProviderId> {
         if !self.app_event_tx.view_focused()
+            || self.cxline_enabled()
             || self.statusline_disconnected
             || self.read_only_history
             || self
