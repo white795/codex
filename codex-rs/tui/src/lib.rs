@@ -235,6 +235,7 @@ mod startup_presentation;
 mod startup_recovery;
 mod status;
 mod status_indicator_widget;
+mod statusline;
 mod statusline_metrics;
 mod statusline_provider;
 mod streaming;
