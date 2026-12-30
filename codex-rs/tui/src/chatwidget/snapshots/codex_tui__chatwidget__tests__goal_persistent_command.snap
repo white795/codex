@@ -3,7 +3,7 @@ source: tui/src/chatwidget/tests/slash_commands.rs
 expression: menu
 ---
 › /goal  use persistent mode for long-running tasks
-
-› /goal
-
+────────────────────────────────────────────────────────────────────────────────
+❯ /goal
+────────────────────────────────────────────────────────────────────────────────
   GPT-5.5 default · /tmp/project

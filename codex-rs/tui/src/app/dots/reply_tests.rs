@@ -519,7 +519,7 @@ async fn opened_reply_stays_selected_after_scrolling_into_the_panel() -> Result<
         assert!(!tui.terminal.hidden_cursor);
         let screen = buffer_text(tui.terminal.previous_buffer());
         assert!(screen.contains("Replies · Esc to navigate"), "{screen}");
-        assert!(screen.contains("› rj"), "{screen}");
+        assert!(screen.contains("❯ rj"), "{screen}");
         server.shutdown().await?;
     }
     let timestamps = regex_lite::Regex::new(r"\b\d{2}:\d{2}\b")?;

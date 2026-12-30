@@ -839,7 +839,7 @@ async fn raw_multiline_paste_defers_rendering_and_submits_once() -> Result<()> {
     } else {
         let cursor = tui.terminal.last_known_cursor_pos;
         let line = early.lines().nth(usize::from(cursor.y)).unwrap();
-        insta::assert_snapshot!(line, @"› D");
+        insta::assert_snapshot!(line, @"❯ D");
         assert_eq!(cursor.x, 3);
     }
     let before = crate::custom_terminal::test_support::last_rendered_buffer(&tui.terminal).clone();
@@ -926,7 +926,7 @@ async fn slash_popup_paints_pending_text_and_selection_together() -> Result<()> 
         .await?;
     let after = screen(&tui);
     assert!(
-        after.contains("› /st\n") && after.contains("› /status "),
+        after.contains("❯ /st\n") && after.contains("› /status "),
         "{after}"
     );
     tokio::time::resume();

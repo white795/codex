@@ -732,8 +732,9 @@ async fn pending_scrollback_switch_keeps_pasted_input_in_the_source_draft() -> R
     let attaching = side_frame(&mut app, &mut tui, size)?;
     assert_eq!(discovering, attaching);
     insta::assert_snapshot!(normalize_snapshot_paths(attaching.trim()), @"
-    › Check the build
-
+    ────────────────────────────────────────────────
+    ❯ Check the build
+    ────────────────────────────────────────────────
       gpt-test default · /tmp/project
       Switching chats… · esc to cancel
     ");

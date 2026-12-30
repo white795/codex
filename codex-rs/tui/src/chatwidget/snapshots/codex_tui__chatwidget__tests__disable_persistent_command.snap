@@ -3,8 +3,8 @@ source: tui/src/chatwidget/tests/slash_commands.rs
 expression: menu
 ---
 › /persistent  disable persistent mode
-
-› /persistent
-
+────────────────────────────────────────────────────────────────────────────────
+❯ /persistent
+────────────────────────────────────────────────────────────────────────────────
   GPT-5.5 persistent · /tmp/project
                                                                    ∞ Persistent

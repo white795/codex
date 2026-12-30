@@ -11,8 +11,8 @@ Transcript row 33: content behind the menu
   /mention   mention a file
   /mcp       list MCP tools; /mcp verbose or /mcp login <name> [--environment
              <id>]
-
-› /m
-
+────────────────────────────────────────────────────────────────────────────────
+❯ /m
+────────────────────────────────────────────────────────────────────────────────
   gpt-test default · /tmp/project
   model high · fast

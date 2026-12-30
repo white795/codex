@@ -18,7 +18,7 @@ use ratatui::buffer::Buffer;
 use ratatui::layout::Rect;
 
 #[test]
-fn painted_draft_preserves_text_cursor_and_element_styles() {
+fn transparent_draft_preserves_text_cursor_and_element_styles() {
     use crate::terminal_palette::with_test_default_colors;
     use crate::terminal_probe::DefaultColors;
     use ratatui::style::Color;
@@ -47,11 +47,9 @@ fn painted_draft_preserves_text_cursor_and_element_styles() {
                 composer.draft.textarea.text().to_owned(),
                 composer.cursor_pos(area),
             );
-            let foreground = crate::terminal_palette::rgb_color(colors.fg);
-            let background = crate::style::user_message_style().bg.unwrap();
             for (mask, first, element, element_fg) in [
                 (None, "I", "[", Color::Cyan),
-                (Some('*'), "*", "*", foreground),
+                (Some('*'), "*", "*", Color::Reset),
             ] {
                 let mut buffer = Buffer::empty(area);
                 composer.render_with_mask(area, &mut buffer, mask);
@@ -59,11 +57,11 @@ fn painted_draft_preserves_text_cursor_and_element_styles() {
                 let label = &buffer[(textarea.x + 8, textarea.y)];
                 assert_eq!(
                     (draft.symbol(), draft.fg, draft.bg),
-                    (first, foreground, background)
+                    (first, Color::Reset, Color::Reset)
                 );
                 assert_eq!(
                     (label.symbol(), label.fg, label.bg),
-                    (element, element_fg, background)
+                    (element, element_fg, Color::Reset)
                 );
                 assert_eq!(
                     (

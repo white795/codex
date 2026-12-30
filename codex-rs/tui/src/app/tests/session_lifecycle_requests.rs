@@ -3192,7 +3192,7 @@ async fn reopening_disconnected_cloud_thread_resumes_only_unsent_input() -> Resu
             • Queued follow-up inputs
             ↳ steer
             ↳ follow-up
-            › draft
+            ❯ draft
             ");
         }
         chat.handle_server_notification(receipt, /*replay_kind*/ None);
@@ -5869,8 +5869,9 @@ async fn read_only_history_hides_the_statusline_until_interactive_resume() -> Re
     assert!(app.terminal_resume_candidate().await.is_none());
     let footer = render_bottom_popup(&app.chat_widget, /*width*/ 100);
     insta::assert_snapshot!(footer, @r"
-    › Ask Codex to do anything
-
+    ────────────────────────────────────────────────────────────────────────────────────────────────────
+    ❯ Ask Codex to do anything
+    ────────────────────────────────────────────────────────────────────────────────────────────────────
       ? for shortcuts
     ");
 

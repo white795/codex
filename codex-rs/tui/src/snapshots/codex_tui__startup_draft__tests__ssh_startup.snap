@@ -15,9 +15,9 @@ prefer_inline_screen=false, owned=true
 
 
 
-
-› Ask Codex to do anything
-
+────────────────────────────────────────────────
+❯ Ask Codex to do anything
+────────────────────────────────────────────────
   ? for shortcuts
 ---
 prefer_inline_screen=true, owned=false
@@ -25,7 +25,7 @@ prefer_inline_screen=true, owned=false
   >_ OpenAI Codex (v<VERSION>)
      loading
 
-
-› Ask Codex to do anything
-
+────────────────────────────────────────────────
+❯ Ask Codex to do anything
+────────────────────────────────────────────────
   ? for shortcuts

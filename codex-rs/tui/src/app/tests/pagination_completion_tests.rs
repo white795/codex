@@ -700,8 +700,8 @@ async fn closing_the_first_preview_restores_the_draft_and_keeps_the_file_availab
     .await?;
     app.chat_widget.flush_pending_composer_input();
     let restored = side_frame(&mut app, &mut tui, Size::new(/*width*/ 110, /*height*/ 10))?;
-    let draft = restored.lines().find(|line| line.starts_with('›')).unwrap();
-    insta::assert_snapshot!(draft, @"› aXb");
+    let draft = restored.lines().find(|line| line.starts_with('❯')).unwrap();
+    insta::assert_snapshot!(draft, @"❯ aXb");
     app.open_sidebar_tabs(&mut tui, &mut server).await?;
     assert_eq!(app.chooser_focus(), Some(sidebar::PaneFocus::Sidebar));
     let files = app

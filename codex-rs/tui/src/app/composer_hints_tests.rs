@@ -268,8 +268,9 @@ async fn shortcut_guide_yields_modifier_input_after_paste() -> Result<()> {
     assert!(!app.chat_widget.shortcut_overlay_visible());
     let composer = render_bottom_popup(&app.chat_widget, /*width*/ 80);
     insta::assert_snapshot!(normalize_snapshot_paths(composer), @"
-    › draft
-
+    ────────────────────────────────────────────────────────────────────────────────
+    ❯ draft
+    ────────────────────────────────────────────────────────────────────────────────
       gpt-test default · /tmp/project
     ");
     let modifier = TuiEvent::Key(KeyEvent::new(

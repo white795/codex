@@ -80,9 +80,9 @@ fn long_question_can_be_read_and_answered_in_a_short_terminal() {
             › 1. Option 1  First choice.
               2. Option 2  Second choice.
               3. Option 3  Third choice.
-
-            › Add notes
-
+            ──────────────────────────────────────────────────────────────────────────────────
+            ❯ Add notes
+            ──────────────────────────────────────────────────────────────────────────────────
             tab or esc to clear notes | enter to submit answer
             ");
         } else {
@@ -97,9 +97,9 @@ fn long_question_can_be_read_and_answered_in_a_short_terminal() {
             + proposed line 06
             + proposed line 07
             + proposed line 08
-
-            › Type your answer (optional)
-
+            ──────────────────────────────────────────────────────────────────────────────────
+            ❯ Type your answer (optional)
+            ──────────────────────────────────────────────────────────────────────────────────
             enter to submit answer | esc to interrupt
             ");
         }
@@ -139,9 +139,9 @@ fn narrow_question_keeps_page_count_and_paging_hint() {
     + proposed line 14
     + proposed line 15
     + proposed line 16
-
-    › Type your answer (optional)
-
+    ────────────────────────────────────
+    ❯ Type your answer (optional)
+    ────────────────────────────────────
     ⌥pgup/⌥pgdn to page
     enter to submit answer
     esc to interrupt

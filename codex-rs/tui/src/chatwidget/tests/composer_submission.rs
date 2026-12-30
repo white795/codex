@@ -421,7 +421,7 @@ async fn reconnect_queues_enter_and_resumes_ordinary_next_turn_submission() {
         .collect();
     insta::assert_snapshot!(visible.join("\n"), @r"
     ↳ queued prompt
-    › still editing
+    ❯ still editing
     ");
 
     chat.thread_stream_disconnected = false;
@@ -2075,7 +2075,7 @@ async fn draft_handoffs_preserve_literal_and_shell_bang() {
     assert!(!source.cloud_submission_pending());
     insta::assert_snapshot!(
         render_bottom_popup(&source, /*width*/ 80).lines().last().unwrap().trim(),
-        @"Shell commands are unavailable in Cloud                           Shell mode"
+        @"Shell commands are unavailable in Cloud"
     );
     let (mut chat, _rx, mut ops) = make_chatwidget_manual(/*model_override*/ None).await;
     chat.thread_id = Some(ThreadId::new());

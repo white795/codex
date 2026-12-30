@@ -2,8 +2,9 @@
 source: tui/src/app/tests.rs
 expression: "format!(\"{composer}\\n\\n{exit}\")"
 ---
-› Viewing sub-agent — direct input is disabled
-
+────────────────────────────────────────────────────────────────────────────────
+❯ Viewing sub-agent — direct input is disabled
+────────────────────────────────────────────────────────────────────────────────
   GPT-6.3-Astra default · /tmp/project · child-1 [worker]
   ← for agents · ? for shortcuts
 

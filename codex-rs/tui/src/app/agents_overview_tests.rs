@@ -2787,10 +2787,10 @@ async fn root_switch_preserves_vim_line_yank() -> Result<()> {
     );
     let composer_lines = render_bottom_popup(&app.chat_widget, /*width*/ 80)
         .lines()
-        .take(2)
+        .take(4)
         .collect::<Vec<_>>()
         .join("\n");
-    insta::assert_snapshot!(composer_lines, @"› new line\n  saved line");
+    insta::assert_snapshot!(composer_lines, @"────────────────────────────────────────────────────────────────────────────────\n❯ new line\n  saved line\n────────────────────────────────────────────────────────────────────────────────");
     app_server.shutdown().await?;
     Ok(())
 }
@@ -3053,7 +3053,7 @@ async fn root_switch_loads_local_preferences_from_disk() -> Result<()> {
         .lines()
         .find(|line| line.contains("Summarize"))
         .unwrap();
-    insta::assert_snapshot!(composer, @"› Summarize the changes so far and list the questions we still need to answer.");
+    insta::assert_snapshot!(composer, @"❯ Summarize the changes so far and list the questions we still need to answer.");
 
     app.bind_test_backend(app_server.backend_id());
     let mut backends =

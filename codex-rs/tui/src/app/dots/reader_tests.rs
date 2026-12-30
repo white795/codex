@@ -874,7 +874,7 @@ async fn pending_dot_open_respects_escape_and_account_changes() -> Result<()> {
         .join("\n");
     insta::assert_snapshot!(composer, @"
     ◌ Summoning your Dot…  Esc to cancel
-    › unfinished draft
+    ❯ unfinished draft
     ");
     Box::pin(app.handle_tui_event(&mut tui, &mut server, TuiEvent::Key(KeyCode::Esc.into())))
         .await?;
@@ -1639,9 +1639,9 @@ async fn deleted_dot_message_on_an_older_page_does_not_survive_reopening() -> Re
     insta::assert_snapshot!(render_bottom_popup(&app.chat_widget, /*width*/ 64), @"
     ↪ Replying to Juniper  Esc cancel
     Original message unavailable
-
-    › Dot draft
-
+    ────────────────────────────────────────────────────────────────
+    ❯ Dot draft
+    ────────────────────────────────────────────────────────────────
       Juniper
       ⌃/ to switch · ⌃c to close
     ");
@@ -2134,7 +2134,7 @@ async fn delayed_dot_confirmation_only_clears_the_original_draft() -> Result<()>
                 .lines()
                 .find(|line| line.contains("Original draft"))
                 .unwrap();
-            insta::assert_snapshot!(draft.trim(), @"› Original draft 4");
+            insta::assert_snapshot!(draft.trim(), @"❯ Original draft 4");
         }
         let room = app.threads.dots.room.as_ref().unwrap();
         assert!(room.retries.is_empty());
@@ -2864,7 +2864,7 @@ async fn dot_status_stays_by_the_draft_and_background_updates_stay_out_of_histor
 
     insta::assert_snapshot!(format!("{visible}\n---\n{working}\n{labeled}"), @"
               💭  ● ● ●
-    › Dot draft
+    ❯ Dot draft
     Dot · working · ⌃/ to switch · ⌃c to close
     ---
     ● ● ●

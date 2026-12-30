@@ -995,7 +995,7 @@ async fn new_session_preserves_vim_line_yank() -> Result<()> {
     );
     let composer_lines = render_bottom_popup(&app.chat_widget, /*width*/ 80)
         .lines()
-        .take(2)
+        .take(4)
         .collect::<Vec<_>>()
         .join("\n");
     insta::assert_snapshot!(composer_lines);
@@ -1304,8 +1304,9 @@ async fn replacement_uses_server_defaults_and_preserves_explicit_launch_settings
             let rendered = render_bottom_popup(&app.chat_widget, /*width*/ 140)
                 .replace(&server_config.cwd.display().to_string(), "<PROJECT>");
             insta::assert_snapshot!(rendered, @"
-            › Ask Codex to do anything
-
+            ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+            ❯ Ask Codex to do anything
+            ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
               server-model high · <PROJECT>
               ← for agents · ? for shortcuts
             ");
@@ -2244,7 +2245,7 @@ async fn check_resumed_backend_handoff(running: bool) -> Result<()> {
             .find(|line| line.contains("destination draft"))
             .expect("destination composer is visible")
             .trim();
-        insta::assert_snapshot!(composer, @"› destination draft");
+        insta::assert_snapshot!(composer, @"❯ destination draft");
         app.resume_backend_session(
             &mut tui,
             &mut backends,

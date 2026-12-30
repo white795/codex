@@ -103,7 +103,7 @@ async fn new_session_composer_renders_edits_before_thread_start_finishes() {
         })
         .find(|row| row.contains("draft while opening"))
         .expect("the typed draft was visible while thread start was pending");
-    insta::assert_snapshot!(draft_line.trim(), @"› draft while opening");
+    insta::assert_snapshot!(draft_line.trim(), @"❯ draft while opening");
     assert_eq!(pump.take_draft().text, "draft while opening");
     assert!(!pump.take_submission_intent());
 }
@@ -251,7 +251,7 @@ fn startup_draft_renders_full_empty_and_multiline_composer_frames() {
             })
             .collect::<Vec<_>>()
             .join("\n")
-            .replace(crate::version::CODEX_CLI_VERSION, "<VERSION>");
+            .replace(crate::version::CODEX_DISPLAY_VERSION, "<VERSION>");
 
         assert!(
             cursor.1 >= pump.header.desired_height(width),
@@ -316,7 +316,7 @@ fn ssh_fallback_renders_inline_startup() {
         "ssh_startup",
         frames
             .join("\n---\n")
-            .replace(crate::version::CODEX_CLI_VERSION, "<VERSION>")
+            .replace(crate::version::CODEX_DISPLAY_VERSION, "<VERSION>")
     );
 }
 
@@ -345,7 +345,7 @@ async fn startup_draft_clears_loading_status_when_starting_fresh() {
             })
             .collect::<Vec<_>>()
             .join("\n")
-            .replace(crate::version::CODEX_CLI_VERSION, "<VERSION>")
+            .replace(crate::version::CODEX_DISPLAY_VERSION, "<VERSION>")
     };
 
     for (label, initial_screen, session_action) in [
@@ -421,7 +421,6 @@ async fn first_startup_frame_caps_the_draft_without_resizing_the_viewport() -> a
         bg: (32, 37, 49),
     };
     crate::terminal_palette::with_test_default_colors(colors, || {
-        let composer_bg = crate::style::user_message_bg(colors.bg);
         let mut snapshots = Vec::new();
         for (mode, owned) in [("inline", false), ("owned", true)] {
             let mut tui = crate::tui::test_support::make_test_tui_with_size(size)?;
@@ -429,7 +428,7 @@ async fn first_startup_frame_caps_the_draft_without_resizing_the_viewport() -> a
             let mut pump = quiet_startup_test_pump();
             pump.motion = crate::motion::MotionMode::Reduced;
             pump.max_conversation_width = Some(80);
-            for (text, line) in [("", "Ask Codex"), (&draft, "› draft")] {
+            for (text, line) in [("", "Ask Codex"), (&draft, "❯ draft")] {
                 pump.bottom_pane.insert_str(text);
                 pump.show(&mut tui)?;
 
@@ -448,19 +447,20 @@ async fn first_startup_frame_caps_the_draft_without_resizing_the_viewport() -> a
                     .iter()
                     .position(|row| row_text(row).contains(line))
                     .expect("the first frame displays the placeholder or draft");
-                assert_eq!(rows[composer_row][79].bg, composer_bg);
-                assert_eq!(rows[composer_row][80].bg, Color::Reset);
+                let width = rows[composer_row - 1]
+                    .iter()
+                    .take_while(|cell| cell.symbol() == "─")
+                    .count();
+                assert_eq!(width, 80);
                 assert!(tui.terminal.last_known_cursor_pos.x < 80);
                 if !text.is_empty() {
                     assert!(row_text(rows[composer_row + 1]).contains("last startup word"));
-                    assert_eq!(rows[composer_row + 1][79].bg, composer_bg);
-                    assert_eq!(rows[composer_row + 1][80].bg, Color::Reset);
                 }
 
                 for row in &rows[composer_row..composer_row + 1 + usize::from(!text.is_empty())] {
-                    let shaded = row.iter().filter(|cell| cell.bg == composer_bg).count();
+                    assert!(row.iter().all(|cell| cell.bg == Color::Reset));
                     snapshots.push(format!(
-                        "{mode} ({shaded}/{} shaded): {}",
+                        "{mode} ({width}/{} columns): {}",
                         row.len(),
                         row_text(row).trim_end()
                     ));
@@ -1010,7 +1010,7 @@ async fn startup_draft_waits_for_onboarding_before_accepting_input() {
         })
         .collect::<Vec<_>>()
         .join("\n")
-        .replace(crate::version::CODEX_CLI_VERSION, "<VERSION>");
+        .replace(crate::version::CODEX_DISPLAY_VERSION, "<VERSION>");
     drop(renderable);
     frames.push_str(&format!("\n---\nafter onboarding:\n{visible_frame}"));
     insta::assert_snapshot!("startup_draft_onboarding_transition", frames);

@@ -14,8 +14,8 @@ cursor=Some((13, 13))
                                                 
                                                 
                                                 
-                                                
-› first line                                    
+────────────────────────────────────────────────
+❯ first line                                    
   second line                                   
-                                                
+────────────────────────────────────────────────
   Waiting for startup  · esc cancel

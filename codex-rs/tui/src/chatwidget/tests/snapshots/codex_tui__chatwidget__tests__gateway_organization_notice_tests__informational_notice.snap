@@ -10,8 +10,8 @@ expression: "normalize_snapshot_paths(render_bottom_popup(&chat, 70))"
 › 1. Read full announcement
 
   Press a number to choose · esc to dismiss · type to continue
-
-› Ask Codex to do anything
-
+──────────────────────────────────────────────────────────────────────
+❯ Ask Codex to do anything
+──────────────────────────────────────────────────────────────────────
   test-model-a default · /tmp/project
   ? for shortcuts

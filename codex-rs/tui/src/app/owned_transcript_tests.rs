@@ -449,7 +449,7 @@ async fn shortcut_action_list_leaves_room_for_the_owned_transcript() -> Result<(
       Keyboard shortcuts
       … resize to see all
       /keymap customize
-    › Ask Codex to do anything
+    ❯ Ask Codex to do anything
       ? / esc close
     ");
 

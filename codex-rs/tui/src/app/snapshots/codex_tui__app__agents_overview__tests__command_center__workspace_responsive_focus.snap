@@ -12,9 +12,9 @@ Wide Command Center
       Ready · retry-fix             │ Response row 28
                                     │ Response row 29
                                     │                ↓ Back to bottom · esc
-                                    │
-                                    │ › Keep this draft
-                                    │
+                                    │ ────────────────────────────────────────────────────
+                                    │ ❯ Keep this draft
+                                    │ ────────────────────────────────────────────────────
                                     │   gpt-test default · /tmp/project
   ? help · esc back · ↑/↓ move …    │
 

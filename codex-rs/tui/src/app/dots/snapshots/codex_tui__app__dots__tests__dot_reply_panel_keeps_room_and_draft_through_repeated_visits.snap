@@ -16,9 +16,9 @@ room
 
 
 
-
-› Please include the setup steps
-
+────────────────────────────────────────────────────────────────────────────────
+❯ Please include the setup steps
+────────────────────────────────────────────────────────────────────────────────
   Juniper
   ⌃/ to switch · ⌃c to close
 ---
@@ -36,9 +36,9 @@ replies
 
     [time] dot › macOS passed too.
   Replies · Tab edit · Esc back · r reply · : react · ? help
-
-› Please include the setup steps
-
+────────────────────────────────────────────────────────────────────────────────
+❯ Please include the setup steps
+────────────────────────────────────────────────────────────────────────────────
   Juniper
 ---
 short terminal
@@ -66,9 +66,9 @@ editing the draft
 
     [time] dot │ macOS passed too.
   Replies · Esc to navigate
-
-› Please include the setup steps for macOS.
-
+────────────────────────────────────────────────────────────────────────────────
+❯ Please include the setup steps for macOS.
+────────────────────────────────────────────────────────────────────────────────
   Juniper
   ⌃/ to switch · ⌃c to close
 ---
@@ -86,9 +86,9 @@ replying to Linux
   Replies · Esc to navigate
 ↪ Replying to Juniper
 Linux passed. Still waiting on macOS.
-
-› Please include the setup steps for macOS.
-
+────────────────────────────────────────────────────────────────────────────────
+❯ Please include the setup steps for macOS.
+────────────────────────────────────────────────────────────────────────────────
   Juniper
   ⌃/ to switch · ⌃c to close
 ---
@@ -98,6 +98,7 @@ short terminal with draft
   Replies · Esc to navigate
 ↪ Replying to Juniper
 Linux passed. Still waiting on macOS.
-
-› Please include the commands.               ↑
+──────────────────────────────────────────────
+❯ Please include the commands.               ↑
   I can try them here.
+──────────────────────────────────────────────
