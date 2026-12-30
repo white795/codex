@@ -361,6 +361,7 @@ use crossterm::event::KeyEvent;
 use crossterm::event::KeyEventKind;
 use crossterm::event::KeyModifiers;
 use ratatui::buffer::Buffer;
+use ratatui::buffer::CellDiffOption;
 use ratatui::layout::Constraint;
 use ratatui::layout::Layout;
 use ratatui::layout::Margin;
@@ -5085,6 +5086,13 @@ impl ChatComposer {
             self.cursor_pos_with_options(area, options),
             buf,
         );
+        if composer_rect.right() < area.right() && composer_rect.height > 2 {
+            // End the text diff before the reserved Sixel image. A fading star on a
+            // transparent row would otherwise trigger a clear through the image.
+            for y in composer_rect.top() + 1..composer_rect.bottom() - 1 {
+                buf[(composer_rect.right() - 1, y)].set_diff_option(CellDiffOption::AlwaysUpdate);
+            }
+        }
         if options.unfocused {
             buf.set_style(composer_rect, crate::style::quiet_workspace_style());
         } else if options.footer.is_some_and(|footer| footer.is_interactive) {

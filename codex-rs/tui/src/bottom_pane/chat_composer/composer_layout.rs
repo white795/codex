@@ -183,8 +183,7 @@ impl ChatComposer {
         let available = textarea_rect.height.saturating_sub(consumed);
         textarea_rect.y = thumbnails.bottom();
         textarea_rect.height = available - thumbnails.height;
-        // A default-background tail keeps fading stars from triggering a clear
-        // to the end of the row through an out-of-band Sixel image.
+        // Keep borders and effects outside the columns reserved for the Sixel image.
         if composer_rect.width > options.surface_right_reserve {
             composer_rect.width -= options.surface_right_reserve;
         }
