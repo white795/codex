@@ -1,6 +1,8 @@
 //! CxLine live base data, effective Fast state, and official usage windows.
 
 use super::*;
+use crate::config_panel::ConfigPreference;
+use crate::config_panel::ConfigToggle;
 use crate::statusline::CxLineConfig;
 use codex_config::types::StatusLineProviderId;
 use codex_config::types::StatusLineSelection;
@@ -47,6 +49,63 @@ async fn missing_cxline_config_keeps_the_official_status_line() {
     chat.refresh_status_line();
 
     assert_eq!(status_line_text(&chat), codex_config::os_host_name());
+}
+
+#[tokio::test]
+async fn cxline_effects_follow_live_model_effort_and_saved_switch() {
+    let (mut chat, _rx, _op_rx) = make_chatwidget_manual(Some("gpt-6.1-sol")).await;
+    chat.local_settings.tui.animations = true;
+    chat.local_settings.tui.effects.starfield = true;
+    chat.bottom_pane
+        .set_motion_preferences(&chat.local_settings.tui);
+    let mut config = CxLineConfig::default();
+    save_cxline_config(&chat, &config);
+    chat.apply_cxline_editor_config(config.clone());
+    crate::terminal_palette::with_test_default_colors(
+        crate::terminal_probe::DefaultColors {
+            fg: (230, 216, 255),
+            bg: (36, 27, 53),
+        },
+        || {
+            chat.set_reasoning_effort(Some(ReasoningEffort::High));
+            for (model, glyphs) in [
+                ("gpt-6.1-sol", "☀"),
+                ("gpt-6.3-astra", "✦"),
+                ("gpt-6.1-terra", "╱╵╲"),
+                ("gpt-6-luna", "≋"),
+            ] {
+                chat.set_model(model);
+                let rendered = render_bottom_popup(&chat, 80);
+                assert!(rendered.contains("Ask Codex to do anything"), "{rendered}");
+                assert!(
+                    rendered.contains(|ch: char| glyphs.contains(ch)),
+                    "{rendered}"
+                );
+            }
+            chat.set_reasoning_effort(Some(ReasoningEffort::None));
+            assert!(!render_bottom_popup(&chat, 80).contains('≋'));
+            chat.set_reasoning_effort(Some(ReasoningEffort::Persistent));
+            assert!(render_bottom_popup(&chat, 80).contains('≋'));
+            for setting in [ConfigToggle::Animations, ConfigToggle::ComposerStars] {
+                for enabled in [false, true] {
+                    let mut tui = chat.local_settings.tui.clone();
+                    match setting {
+                        ConfigToggle::Animations => tui.animations = enabled,
+                        ConfigToggle::ComposerStars => tui.effects.starfield = enabled,
+                        _ => unreachable!(),
+                    }
+                    chat.apply_config_preference(
+                        ConfigPreference::Toggle { setting, enabled },
+                        &tui,
+                    );
+                    assert_eq!(render_bottom_popup(&chat, 80).contains('≋'), enabled);
+                }
+            }
+            config.enabled = false;
+            chat.apply_cxline_editor_config(config);
+            assert!(!render_bottom_popup(&chat, 80).contains('≋'));
+        },
+    );
 }
 
 #[tokio::test]

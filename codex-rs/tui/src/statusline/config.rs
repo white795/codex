@@ -15,12 +15,24 @@ use std::collections::HashMap;
 use std::io;
 use std::path::Path;
 
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub(crate) enum ComposerEffects {
+    #[default]
+    Adaptive,
+    Official,
+    Off,
+}
+
 /// 状态栏配置
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct CxLineConfig {
     /// 是否启用状态栏
     #[serde(default = "default_true")]
     pub enabled: bool,
+
+    #[serde(default)]
+    pub composer_effects: ComposerEffects,
 
     /// 当前使用的主题名称
     #[serde(default = "default_theme")]

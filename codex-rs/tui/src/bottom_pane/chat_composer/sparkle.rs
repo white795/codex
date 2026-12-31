@@ -1,4 +1,5 @@
-//! One short Astra flourish for a confirmed new task with an untouched prompt.
+//! Composer effects share idle and focus checks. CxLine's repeating animation is independent
+//! of the one-shot Astra opportunity tracked below.
 //!
 //! Ordinary draft content ends the opportunity permanently; slash commands can still select Astra
 //! if the flourish has never started. The original field fills blank composer cells without drawing
@@ -24,14 +25,19 @@ use ratatui::layout::Rect;
 use unicode_width::UnicodeWidthStr;
 
 use super::ChatComposer;
+use super::ComposerRenderOptions;
 use super::FooterMode;
 use super::InputResult;
 use crate::bottom_pane::BottomPane;
+use crate::statusline::ComposerEffects;
+use crate::statusline::StatusLineContext;
 use crate::terminal_palette::StdoutColorLevel;
 use crate::terminal_palette::default_bg;
 use crate::terminal_palette::default_fg;
 use crate::terminal_palette::effective_stdout_color_level;
 
+#[path = "cxline_effects.rs"]
+mod cxline;
 #[path = "sparkle_field.rs"]
 mod field;
 
@@ -62,6 +68,8 @@ pub(super) struct SparkleEditorState {
 }
 
 pub(super) struct Sparkle {
+    effect: cxline::Effect,
+    started: Instant,
     pub(super) draft: Cell<SparkleDraft>,
     /// Scoped to history's own replacements; other draft changes still count while search is open.
     pub(super) history_preview: bool,
@@ -74,6 +82,8 @@ pub(super) struct Sparkle {
 impl Default for Sparkle {
     fn default() -> Self {
         Self {
+            effect: cxline::Effect::Official,
+            started: Instant::now(),
             draft: Cell::new(SparkleDraft::Untouched),
             history_preview: false,
             command_input: RefCell::new(String::new()),
@@ -85,6 +95,26 @@ impl Default for Sparkle {
 }
 
 impl BottomPane {
+    pub(crate) fn set_cxline_effects(
+        &mut self,
+        selection: Option<(ComposerEffects, &StatusLineContext<'_>)>,
+    ) {
+        let effect = match selection {
+            None | Some((ComposerEffects::Official, _)) => cxline::Effect::Official,
+            Some((ComposerEffects::Adaptive, context))
+                if self.animations_enabled && self.effects.starfield =>
+            {
+                cxline::Effect::for_model(context.model_name, context.reasoning_effort.as_ref())
+            }
+            _ => cxline::Effect::Off,
+        };
+        if self.composer.sparkle.effect != effect {
+            self.composer.sparkle.effect = effect;
+            self.composer.sparkle.started = Instant::now();
+            self.request_redraw();
+        }
+    }
+
     pub(crate) fn is_sparkle_model(model: &str) -> bool {
         model
             .split(|ch: char| !ch.is_alphanumeric() && ch != '_')
@@ -146,7 +176,10 @@ impl BottomPane {
         }
         sparkle.terminal_focused = focused;
         // Focus gain already draws. Focus loss needs a frame when stars may need clearing.
-        if !focused && matches!(sparkle.phase.get(), Phase::Visible(_)) {
+        if !focused
+            && (matches!(sparkle.phase.get(), Phase::Visible(_))
+                || matches!(sparkle.effect, cxline::Effect::Adaptive(_)))
+        {
             self.request_redraw();
         }
     }
@@ -342,9 +375,64 @@ impl ChatComposer {
         area: Rect,
         textarea: Rect,
         cursor: Option<(u16, u16)>,
+        options: ComposerRenderOptions<'_>,
         buf: &mut Buffer,
     ) {
-        self.render_sparkle_at(area, textarea, cursor, Instant::now(), buf);
+        match self.sparkle.effect {
+            cxline::Effect::Official => {
+                self.render_sparkle_at(area, textarea, cursor, Instant::now(), buf)
+            }
+            cxline::Effect::Off => {}
+            cxline::Effect::Adaptive(animation) => {
+                if options.unfocused
+                    || options.is_dialog_backdrop
+                    || options.footer.is_some_and(|footer| footer.is_interactive)
+                    || self
+                        .effort_ignition
+                        .as_ref()
+                        .is_some_and(|ignition| !ignition.is_finished())
+                    || !self.sparkle_visible(area, textarea)
+                {
+                    return;
+                }
+                let Some(background) = default_bg() else {
+                    return;
+                };
+                let prompt_end = textarea.x
+                    + self
+                        .placeholder_text
+                        .width()
+                        .min(usize::from(textarea.width)) as u16;
+                animation.render(
+                    area,
+                    prompt_end,
+                    cursor,
+                    self.sparkle.started.elapsed(),
+                    background,
+                    buf,
+                );
+                if let Some(requester) = &self.frame_requester {
+                    requester.schedule_frame_in(FRAME_TICK);
+                }
+            }
+        }
+    }
+
+    fn sparkle_visible(&self, area: Rect, textarea: Rect) -> bool {
+        self.has_focus
+            && self.sparkle.terminal_focused
+            && self.is_empty()
+            && self.history_search.is_none()
+            && self.draft.textarea.vim_query().is_none()
+            && !self.draft.paste_burst.is_active()
+            && self.draft.input_enabled
+            && !self.is_task_running
+            && self.voice_strip.is_none()
+            && !self.popup_active()
+            && !matches!(self.footer_mode(), FooterMode::ShortcutOverlay(_))
+            && area.height >= 3
+            && !textarea.is_empty()
+            && effective_stdout_color_level() == StdoutColorLevel::TrueColor
     }
 
     fn render_sparkle_at(
@@ -376,19 +464,8 @@ impl ChatComposer {
             self.stop_visible_sparkle();
             return;
         }
-        if !self.has_focus
-            || !self.sparkle.terminal_focused
-            || !self.is_empty()
-            || self.sparkle.draft.get() == SparkleDraft::Command
-            || self.draft.paste_burst.is_active()
-            || !self.draft.input_enabled
-            || self.is_task_running
-            || self.voice_strip.is_some()
-            || self.popup_active()
-            || matches!(self.footer_mode(), FooterMode::ShortcutOverlay(_))
-            || area.height < 3
-            || textarea.is_empty()
-            || effective_stdout_color_level() != StdoutColorLevel::TrueColor
+        if self.sparkle.draft.get() == SparkleDraft::Command
+            || !self.sparkle_visible(area, textarea)
         {
             return;
         }

@@ -122,6 +122,7 @@ impl ChatWidget {
                 let model = self.current_model().to_string();
                 self.bottom_pane.stop_ineligible_sparkle(&model, tui);
                 self.bottom_pane.select_sparkle_model(&model, tui);
+                self.refresh_status_line();
             }
             ConfigToggle::PasteDetection => self.bottom_pane.set_disable_paste_burst(
                 /*disabled*/ tui.disable_paste_burst.unwrap_or(/*default*/ false),
@@ -140,7 +141,7 @@ impl ChatWidget {
         if setting == ConfigToggle::Animations
             && let Some(pet) = self.ambient_pet.as_mut()
         {
-            pet.set_animations_enabled(tui.animations);
+            pet.set_animations_enabled(self.local_settings.tui.animations);
         }
     }
 

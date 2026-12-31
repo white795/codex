@@ -14,6 +14,7 @@ impl ThemePresets {
 
         CxLineConfig {
             enabled: true,
+            composer_effects: Default::default(),
             theme: "nord".to_string(),
             style: StyleMode::Powerline,
             separator: "\u{e0b0}".to_string(),
@@ -75,6 +76,7 @@ impl ThemePresets {
 
         CxLineConfig {
             enabled: true,
+            composer_effects: Default::default(),
             theme: "powerline-dark".to_string(),
             style: StyleMode::Powerline,
             separator: "\u{e0b0}".to_string(),
@@ -136,6 +138,7 @@ impl ThemePresets {
 
         CxLineConfig {
             enabled: true,
+            composer_effects: Default::default(),
             theme: "powerline-light".to_string(),
             style: StyleMode::Powerline,
             separator: "\u{e0b0}".to_string(),
@@ -200,6 +203,7 @@ impl ThemePresets {
 
         CxLineConfig {
             enabled: true,
+            composer_effects: Default::default(),
             theme: "powerline-rose-pine".to_string(),
             style: StyleMode::Powerline,
             separator: "\u{e0b0}".to_string(),
@@ -264,6 +268,7 @@ impl ThemePresets {
 
         CxLineConfig {
             enabled: true,
+            composer_effects: Default::default(),
             theme: "powerline-tokyo-night".to_string(),
             style: StyleMode::Powerline,
             separator: "\u{e0b0}".to_string(),

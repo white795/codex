@@ -131,11 +131,13 @@ impl CxLineEditor {
 
         let mut config = self.selected_theme_baseline.clone();
         config.enabled = self.original_config.enabled;
+        config.composer_effects = self.original_config.composer_effects;
         config
     }
 
     pub(super) fn select_theme(&mut self, mut theme: CxLineConfig) {
         theme.enabled = self.draft.enabled;
+        theme.composer_effects = self.draft.composer_effects;
         let theme_name = theme.theme.clone();
         self.status_message = Some(format!("Theme: {theme_name}"));
         self.selected_theme_baseline = theme.clone();

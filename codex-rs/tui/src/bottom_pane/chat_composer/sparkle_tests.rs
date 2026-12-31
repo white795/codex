@@ -11,6 +11,7 @@ use crate::slash_command::SlashCommand;
 use crate::terminal_palette::with_test_default_colors;
 use crate::terminal_probe::DefaultColors;
 use crate::tui::FrameRequester;
+use codex_protocol::openai_models::ReasoningEffort;
 use pretty_assertions::assert_eq;
 use ratatui::layout::Position;
 use ratatui::style::Color;
@@ -108,6 +109,106 @@ fn type_text(pane: &mut BottomPane, text: &str) {
     for ch in text.chars() {
         key(pane, KeyCode::Char(ch));
     }
+}
+
+#[test]
+fn cxline_astra_keeps_sparse_stars_across_efforts_and_counts_the_meteor_as_a_highlight() {
+    let area = Rect::new(3, 2, 75, 3);
+    let mut plain = Buffer::empty(area);
+    for y in [area.top(), area.bottom() - 1] {
+        plain.set_string(
+            area.x,
+            y,
+            "─".repeat(75),
+            ratatui::style::Style::default().dim(),
+        );
+    }
+    let frame = |effort, millis| {
+        let cxline::Effect::Adaptive(animation) =
+            cxline::Effect::for_model("gpt-6.3-astra", Some(&effort))
+        else {
+            panic!("expected Astra animation");
+        };
+        let mut buf = plain.clone();
+        animation.render(
+            area,
+            area.x + 26,
+            None,
+            Duration::from_millis(millis),
+            (35, 39, 57),
+            &mut buf,
+        );
+        buf
+    };
+    let first = frame(ReasoningEffort::XHigh, 0);
+    assert_eq!(first, frame(ReasoningEffort::Low, 0));
+    assert_eq!(first, frame(ReasoningEffort::XHigh, 8_000));
+    assert_ne!(first, frame(ReasoningEffort::Low, 8_000));
+    let counts = first
+        .content
+        .chunks(75)
+        .map(|row| {
+            row.iter()
+                .filter(|cell| !matches!(cell.symbol(), " " | "─"))
+                .count()
+        })
+        .collect::<Vec<_>>();
+    assert_eq!(counts, [4, 2, 4]);
+    let meteor_color = crate::terminal_palette::rgb_color((243, 247, 255));
+    let mut saw_meteor = false;
+    for ms in (0..8_000).step_by(150) {
+        let buf = frame(ReasoningEffort::XHigh, ms);
+        let mut highlights = 0;
+        for row in buf.content.chunks(75) {
+            let mut previous = None;
+            for (index, cell) in row.iter().enumerate() {
+                assert_eq!(cell.bg, Color::Reset);
+                if matches!(cell.symbol(), " " | "─") {
+                    continue;
+                }
+                assert!(previous.is_none_or(|prev| index - prev >= 6));
+                previous = Some(index);
+                if cell.symbol() == "✦" || cell.fg == meteor_color {
+                    highlights += 1;
+                    saw_meteor |= cell.symbol() == "✧";
+                }
+            }
+        }
+        assert!((1..=2).contains(&highlights));
+    }
+    assert!(saw_meteor);
+}
+
+#[test]
+fn cxline_effects_return_after_editing_and_yield_to_shell_work_and_focus() {
+    palette(|| {
+        let mut pane = pane();
+        let context = StatusLineContext::new("gpt-6.1-sol", std::path::Path::new("."));
+        pane.set_cxline_effects(Some((ComposerEffects::Adaptive, &context)));
+        pane.composer.sparkle.started -= IDLE_TIMEOUT * 2;
+        let visible = |pane: &BottomPane| {
+            let buf = draw(&pane.composer, 75, Instant::now()).0;
+            text(&buf).contains('☀')
+        };
+        assert!(visible(&pane));
+        type_text(&mut pane, "x");
+        assert!(!visible(&pane));
+        key(&mut pane, KeyCode::Backspace);
+        assert!(visible(&pane));
+        type_text(&mut pane, "!");
+        assert!(!visible(&pane));
+        key(&mut pane, KeyCode::Backspace);
+        assert!(visible(&pane));
+        pane.composer.set_task_running(true);
+        assert!(!visible(&pane));
+        pane.composer.set_task_running(false);
+        pane.set_sparkle_terminal_focus(false);
+        assert!(!visible(&pane));
+        pane.set_sparkle_terminal_focus(true);
+        assert!(visible(&pane));
+        pane.set_cxline_effects(Some((ComposerEffects::Off, &context)));
+        assert!(!visible(&pane));
+    });
 }
 
 #[test]

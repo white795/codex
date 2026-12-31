@@ -51,6 +51,7 @@ impl ThemePresets {
     pub fn get_default() -> CxLineConfig {
         CxLineConfig {
             enabled: true,
+            composer_effects: Default::default(),
             theme: "default".to_string(),
             style: StyleMode::Plain,
             separator: " │ ".to_string(),
@@ -103,6 +104,7 @@ impl ThemePresets {
     pub fn get_cometix() -> CxLineConfig {
         CxLineConfig {
             enabled: true,
+            composer_effects: Default::default(),
             theme: "cometix".to_string(),
             style: StyleMode::NerdFont,
             separator: " │ ".to_string(),
@@ -155,6 +157,7 @@ impl ThemePresets {
     pub fn get_minimal() -> CxLineConfig {
         CxLineConfig {
             enabled: true,
+            composer_effects: Default::default(),
             theme: "minimal".to_string(),
             style: StyleMode::Plain,
             separator: " │ ".to_string(),
@@ -211,6 +214,7 @@ impl ThemePresets {
 
         CxLineConfig {
             enabled: true,
+            composer_effects: Default::default(),
             theme: "gruvbox".to_string(),
             style: StyleMode::NerdFont,
             separator: " │ ".to_string(),

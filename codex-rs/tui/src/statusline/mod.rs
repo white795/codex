@@ -22,6 +22,7 @@ mod style;
 mod themes;
 
 use codex_protocol::openai_models::ReasoningEffort;
+pub(crate) use config::ComposerEffects;
 pub(crate) use config::CxLineConfig;
 pub(crate) use git_preview::collect_git_preview;
 pub(crate) use overlay::CxLineOverlay;

@@ -172,6 +172,7 @@ impl ChatWidget {
     pub(super) fn refresh_cxline_status_line(&mut self) -> bool {
         if !self.cxline_enabled() {
             self.cxline_runtime.clear_git();
+            self.bottom_pane.set_cxline_effects(None);
             return false;
         }
         let cwd = self.status_line_workspace_cwd();
@@ -217,6 +218,8 @@ impl ChatWidget {
         let Some(config) = self.cxline_runtime.enabled_config() else {
             return false;
         };
+        self.bottom_pane
+            .set_cxline_effects(Some((config.composer_effects, &context)));
         let line = build_statusline(config, &context).render_line();
 
         self.bottom_pane.set_status_line_enabled(/*enabled*/ true);

@@ -26,6 +26,7 @@ use super::CxLineEditor;
 use super::EditorField;
 use super::EditorPanel;
 use super::segment_name;
+use crate::statusline::ComposerEffects;
 use crate::statusline::StatusLineContext;
 use crate::statusline::renderer::StatusLineRenderer;
 use crate::statusline::segment::Segment;
@@ -99,13 +100,24 @@ impl CxLineEditor {
     }
 
     fn render_title(&self, area: Rect, buf: &mut Buffer) {
+        let effects = match self.draft.composer_effects {
+            ComposerEffects::Adaptive => "Adaptive",
+            ComposerEffects::Official => "Official",
+            ComposerEffects::Off => "Off",
+        };
+        let toggle = match (area.width < 68, self.draft.enabled) {
+            (true, true) => "[T] On",
+            (true, false) => "[T] Off",
+            (false, true) => "[✓] CxLine: Enabled  [T] Toggle",
+            (false, false) => "[ ] CxLine: Disabled  [T] Toggle",
+        };
         Paragraph::new(Line::from(vec![
             if self.draft.enabled {
-                "[✓] CxLine: Enabled".green().bold()
+                toggle.green().bold()
             } else {
-                Span::styled("[ ] CxLine: Disabled", crate::style::secondary_text_style()).bold()
+                Span::styled(toggle, crate::style::secondary_text_style()).bold()
             },
-            "  [T] Toggle · [S] Save".into(),
+            format!(" · [A] Effects: {effects} · [S] Save").into(),
         ]))
         .cyan()
         .alignment(Alignment::Center)

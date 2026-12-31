@@ -11,6 +11,7 @@ use super::EditorAction;
 use super::EditorCommand;
 use super::EditorPanel;
 use super::MoveDirection;
+use crate::statusline::ComposerEffects;
 use crate::statusline::color_picker::ColorTarget;
 use crate::statusline::style::AnsiColor;
 use crate::statusline::style::StyleMode;
@@ -84,6 +85,15 @@ impl CxLineEditor {
                     let action = self.activate_current();
                     self.open_editor_action(action);
                 }
+                EditorCommand::None
+            }
+            KeyCode::Char('a') | KeyCode::Char('A') => {
+                self.draft.composer_effects = match self.draft.composer_effects {
+                    ComposerEffects::Adaptive => ComposerEffects::Official,
+                    ComposerEffects::Official => ComposerEffects::Off,
+                    ComposerEffects::Off => ComposerEffects::Adaptive,
+                };
+                self.status_message = Some("Composer effects changed. Press S to save".to_string());
                 EditorCommand::None
             }
             KeyCode::Char('t') | KeyCode::Char('T') => {

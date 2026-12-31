@@ -1,5 +1,6 @@
 //! CxLine full-screen overlay lifecycle.
 
+use super::ComposerEffects;
 use super::CxLineOverlay;
 use crossterm::event::KeyCode;
 use crossterm::event::KeyEvent;
@@ -49,6 +50,31 @@ fn cxline_save_key_persists_the_loaded_draft() {
         .expect("saved configuration");
     assert!(saved.contains("theme = \"cometix\""));
     assert_eq!(overlay.status_message(), Some("Configuration saved!"));
+}
+
+#[test]
+fn cxline_effects_survive_theme_changes_only_after_saving() {
+    let home = tempdir().unwrap();
+    let config: super::CxLineConfig = toml::from_str("enabled = true").unwrap();
+    assert_eq!(config.composer_effects, ComposerEffects::Adaptive);
+    let mut overlay = CxLineOverlay::new(home.path(), config);
+    overlay.handle_key_event(key(KeyCode::Char('a')));
+    overlay.handle_key_event(key(KeyCode::Char('p')));
+    assert_eq!(overlay.draft().composer_effects, ComposerEffects::Official);
+    assert_eq!(
+        overlay.config_for_exit().composer_effects,
+        ComposerEffects::Adaptive
+    );
+    overlay.handle_key_event(key(KeyCode::Char('A')));
+    overlay.handle_key_event(key(KeyCode::Char('s')));
+    let saved = super::CxLineConfig::load_saved(home.path())
+        .unwrap()
+        .unwrap();
+    assert_eq!(saved.composer_effects, ComposerEffects::Off);
+    overlay.handle_key_event(key(KeyCode::Char('a')));
+    assert_eq!(overlay.draft().composer_effects, ComposerEffects::Adaptive);
+    overlay.handle_key_event(key(KeyCode::Esc));
+    assert_eq!(overlay.config_for_exit(), saved);
 }
 
 #[test]

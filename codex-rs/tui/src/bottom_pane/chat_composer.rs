@@ -21,7 +21,9 @@
 //! paste only while the same thread, draft, and cursor remain eligible. Intervening input or focus
 //! loss cancels the pending paste; a late clipboard result cannot overwrite newer input.
 //! Pending WSL image pastes track disjoint edits, preserve selection and guard submission.
-//! The live voice strip renders after effort ignition, followed by the Astra sparkle when eligible.
+//! CxLine's adaptive effects return whenever the focused composer is empty and idle, including
+//! after clearing a draft or resuming a thread. They yield to the voice strip and effort ignition.
+//! Official mode keeps the one-shot Astra sparkle and its original draft eligibility.
 //! Owned transcripts keep persistent status below the composer and hints on a separate final row.
 //! Shell mode temporarily hides status and uses light-red borders and a left-aligned hint, yielding
 //! to transient and interactive footers without changing the retained status data.
@@ -5084,6 +5086,7 @@ impl ChatComposer {
             composer_rect,
             textarea_rect,
             self.cursor_pos_with_options(area, options),
+            options,
             buf,
         );
         if composer_rect.right() < area.right() && composer_rect.height > 2 {

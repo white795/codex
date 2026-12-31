@@ -4,7 +4,7 @@ expression: "format!(\"WIDE\\n{wide}\\n\\nNARROW\\n{narrow}\")"
 ---
 WIDE
 ┌CxLine Configuration──────────────────────────────────────────────────────────────────────────────┐
-│                            [✓] CxLine: Enabled  [T] Toggle · [S] Save                            │
+│                [✓] CxLine: Enabled  [T] Toggle · [A] Effects: Adaptive · [S] Save                │
 └──────────────────────────────────────────────────────────────────────────────────────────────────┘
 ┌Preview───────────────────────────────────────────────────────────────────────────────────────────┐
 │ GPT 5.2 Codex · med │ 󰉋 Cxline │ 󰊢 main ✓ │  39% · 50.0k tokens │ 󰪟 25% · 1-28-14              │
@@ -38,7 +38,7 @@ WIDE
 
 NARROW
 ┌CxLine Configuration──────────────────────────┐
-│  [✓] CxLine: Enabled  [T] Toggle · [S] Save  │
+│   [T] On · [A] Effects: Adaptive · [S] Save  │
 └──────────────────────────────────────────────┘
 ┌Preview───────────────────────────────────────┐
 │ GPT 5.2 Codex · med │ 󰉋 Cxline │ 󰊢 main ✓ │ │
