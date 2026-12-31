@@ -3,18 +3,17 @@
 This repository keeps the upstream-compatible Codex version in Cargo metadata and adds a
 separate user-visible CxLine revision. It is intentionally maintained for WSL/Linux x86_64 only.
 
-The [latest installed release](https://github.com/white795/codex/releases/tag/cxline-v0.170.0.1)
-is `0.170.0+cxline.1`. The current port targets `0.180.0+cxline.1` on `cxline/0.180.0`,
-based on `rust-v0.180.0` (`cc8ab2ea5654c15673ca3095fee461c88429a0c3`). Reapply only the
-fork changes in `rust-v0.170.0..cxline-v0.170.0.1`. The [archive index](README.md) links
+The [latest installed release](https://github.com/white795/codex/releases/tag/cxline-v0.180.0.1)
+is `0.180.0+cxline.1`. The next revision targets `0.180.0+cxline.2` on `cxline/0.180.0`,
+based on `rust-v0.180.0` (`cc8ab2ea5654c15673ca3095fee461c88429a0c3`). The [archive index](README.md) links
 to the earlier migration and release records.
 
 ## Version convention
 
 - Active upstream compatibility version: `0.180.0`
-- Planned CxLine display version: `0.180.0+cxline.1`
-- Planned release tag: `cxline-v0.180.0.1`
-- Last published and installed release: `0.170.0+cxline.1` (`cxline-v0.170.0.1`)
+- Planned CxLine display version: `0.180.0+cxline.2`
+- Planned release tag: `cxline-v0.180.0.2`
+- Last published and installed release: `0.180.0+cxline.1` (`cxline-v0.180.0.1`)
 
 The release workflow rejects a tag when its upstream portion differs from
 `codex-rs/Cargo.toml`, or when the built binary does not report the matching CxLine revision.
@@ -31,7 +30,26 @@ server-compatibility or protocol inputs. The upstream notice path distinguishes 
 
 ## Branch and CI strategy
 
-### Active migration: 0.180.0+cxline.1
+### Composer effects in 0.180.0+cxline.2
+
+The `A` shortcut in `/cxline` cycles the top-level `composer_effects` setting through
+`adaptive`, `official`, and `off`. Save with `S`, then exit. Existing enabled configurations
+default to adaptive. A missing or disabled CxLine configuration keeps official behavior.
+
+Keep the adaptive animation independent of the one-shot Astra state. Use the same selected
+model and effort as the status line. Honor the upstream animation and starfield switches.
+The composer schedules frames only while idle, with focus and a true-color background.
+At 75 columns with the default prompt, Astra places four stars on each rule and two after
+the prompt. The meteor temporarily replaces nearby stars and counts against the two-highlight
+limit. Verify clearing input, resuming, changing models, and entering Shell mode alongside
+the Sixel regression below.
+
+On 2026-12-31 the local TUI suite passed all 7,282 selected tests with seven skipped by default.
+The run allowed local test sockets and disabled retries and snapshot updates. Both CLI version
+and help tests, workspace formatting, and scoped TUI Clippy with warnings denied passed.
+Local builds used `dev-small`. Interactive WSL verification of this revision is pending.
+
+### Published release: 0.180.0+cxline.1
 
 - Rust 1.99.1 matches the official tag. The lockfile uses 0.180.0 for all 182 workspace packages
   and retains the 1,350 sourced dependency records.
@@ -53,9 +71,8 @@ On 2026-12-30 the strict local TUI suite passed 7,278 tests with seven ignored b
 Snapshot updates and retries were disabled. The two CLI version/help tests, workspace formatting,
 and scoped TUI Clippy with warnings denied also passed. Local Rust checks used `dev-small`.
 
-Branch CI, tagging, publication, and installation are pending. Verify the complete download
-before replacing `current`. The GNU packaging check uses fixture executables and a local ripgrep
-fixture. It checks the archive layout, checksums, and rejection of a mismatched revision.
+The installed release is tagged at `70e2154c98`. The GNU packaging check uses fixture executables
+and a local ripgrep fixture. It checks the archive layout, checksums, and rejection of a mismatched revision.
 Only the hosted release workflow builds the real release binaries.
 
 ### Published release: 0.170.0+cxline.1
@@ -140,11 +157,11 @@ diagnostic work and should run only when explicitly needed.
    tag, binary identity, Cargo version, and documentation all agree.
 2. Confirm `cxline-ci` is green for the exact commit that will receive the tag.
 3. Create an annotated `cxline-v<upstream-version>.<revision>` tag on that commit and push only the
-   new tag. After the final 0.180.0 migration commit passes branch CI, run
+   new tag. After the final 0.180.0 revision 2 commit passes branch CI, run
 
    ```bash
-   git tag -a cxline-v0.180.0.1 -m "Release Codex CxLine 0.180.0+cxline.1"
-   git push origin cxline-v0.180.0.1
+   git tag -a cxline-v0.180.0.2 -m "Release Codex CxLine 0.180.0+cxline.2"
+   git push origin cxline-v0.180.0.2
    ```
 
 4. Confirm the tag-triggered workflow validates the tag, builds the WSL/Linux package, and publishes
@@ -252,8 +269,9 @@ Install complete archives under versioned directories:
 ~/.local/opt/codex-cxline/0.165.0+cxline.1/
 ~/.local/opt/codex-cxline/0.165.0+cxline.2/
 ~/.local/opt/codex-cxline/0.170.0+cxline.1/
-~/.local/opt/codex-cxline/0.180.0+cxline.1/  # after release and package verification
-~/.local/opt/codex-cxline/current -> 0.170.0+cxline.1/
+~/.local/opt/codex-cxline/0.180.0+cxline.1/
+~/.local/opt/codex-cxline/0.180.0+cxline.2/  # after release and package verification
+~/.local/opt/codex-cxline/current -> 0.180.0+cxline.1/
 ~/.local/bin/codex-cxline -> ~/.local/opt/codex-cxline/current/bin/codex
 ```
 
@@ -262,8 +280,8 @@ The archive has no enclosing directory; keep `bin/`, `codex-resources/`, `codex-
 before using the existing configuration. Repoint only `current` after acceptance, and retain the
 previous version directory so rollback requires changing one symlink and starting a new process.
 
-For the pending 0.180 release, download and verify the complete package, then test it from
-`0.180.0+cxline.1/` before switching `current`. Keep `0.170.0+cxline.1/` for rollback.
+For the next revision, download and verify the complete package, then test it from
+`0.180.0+cxline.2/` before switching `current`. Keep `0.180.0+cxline.1/` for rollback.
 Source migration leaves the installed build and real client configuration untouched.
 
 Suggested interactive Bash aliases remain:

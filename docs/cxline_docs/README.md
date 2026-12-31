@@ -15,6 +15,7 @@ the parent `docs/` directory.
 - [0.155.1 release handoff](CXLINE_RELEASE_0.155.1.md) and
   [first-release handoff](CXLINE_RELEASE_0.154.0.md): earlier decisions and limitations.
 
-The [0.170.0+cxline.1 release](https://github.com/white795/codex/releases/tag/cxline-v0.170.0.1)
-is the installed baseline. The `cxline/0.180.0` branch targets `0.180.0+cxline.1`.
+The [0.180.0+cxline.1 release](https://github.com/white795/codex/releases/tag/cxline-v0.180.0.1)
+is the installed baseline. The `cxline/0.180.0` branch targets `0.180.0+cxline.2` with model-specific
+idle effects in the composer.
 The six historical records remain as written. Use the maintenance guide for current procedures.
